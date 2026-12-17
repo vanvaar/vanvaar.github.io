@@ -1,16 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Vanvaar Brand Links & Contact Config
-  const vanvaarConfig = {
-    email: 'mail@vanvaar.com',
-    socials: {
-      x: 'https://x.com/vanvaarofficial',
-      facebook: 'https://facebook.com/vanvaarofficial',
-      youtube: 'https://youtube.com/@vanvaar',
-      telegram: 'https://t.me/vanvaar',
-      instagram: 'https://instagram.com/vanvaarofficial'
-    }
-  };
-
   // 1. Mobile Menu Toggle
   const menuBtn = document.getElementById('menuBtn');
   const closeMenuBtn = document.getElementById('closeMenuBtn');
@@ -45,7 +33,59 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', closeMenu);
   });
 
-  // 2. Smooth Scroll for Anchor Links
+  // 2. Modal Windows (About Vanvaar & Copyright)
+  const openModalButtons = document.querySelectorAll('[data-open-modal]');
+  const closeModalButtons = document.querySelectorAll('[data-close-modal]');
+  const modals = document.querySelectorAll('.modal-overlay');
+
+  const openModal = (modalId) => {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = (modalId) => {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  };
+
+  openModalButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-open-modal');
+      closeMenu();
+      openModal(targetId);
+    });
+  });
+
+  closeModalButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-close-modal');
+      closeModal(targetId);
+    });
+  });
+
+  modals.forEach(modal => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal(modal.id);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      modals.forEach(modal => {
+        if (!modal.classList.contains('hidden')) {
+          closeModal(modal.id);
+        }
+      });
+    }
+  });
+
+  // 3. Smooth Scroll for Anchor Links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
@@ -62,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Navbar Scroll Background Effect
+  // 4. Navbar Scroll Background Effect
   const navbar = document.getElementById('navbar');
   if (navbar) {
     window.addEventListener('scroll', () => {
@@ -76,30 +116,49 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Contact Form Handler (opens mailto with mail@vanvaar.com and shows confirmation)
+  // 5. Contact Form AJAX Submission directly to mail@vanvaar.com via FormSubmit
   const contactForm = document.getElementById('contactForm');
   const formMessage = document.getElementById('formMessage');
+  const submitBtn = document.getElementById('submitBtn');
 
-  if (contactForm && formMessage) {
-    contactForm.addEventListener('submit', (e) => {
+  if (contactForm && formMessage && submitBtn) {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const inputs = contactForm.querySelectorAll('input, textarea');
-      const name = inputs[0]?.value.trim() || '';
-      const senderEmail = inputs[1]?.value.trim() || '';
-      const message = inputs[2]?.value.trim() || '';
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      formMessage.classList.add('hidden');
 
-      const subject = encodeURIComponent(`New Message from ${name} - Vanvaar Website`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${senderEmail}\n\nMessage:\n${message}`);
-      window.location.href = `mailto:${vanvaarConfig.email}?subject=${subject}&body=${body}`;
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch('https://formsubmit.co/ajax/mail@vanvaar.com', {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
+          body: formData
+        });
 
-      formMessage.textContent = `Thank you! Your message is ready to send to ${vanvaarConfig.email}.`;
-      formMessage.classList.remove('hidden');
-      contactForm.reset();
+        if (response.ok) {
+          formMessage.textContent = 'Thank you! Your message has been sent directly to mail@vanvaar.com.';
+          formMessage.className = 'text-sm text-accent2 mt-2';
+          contactForm.reset();
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch (error) {
+        formMessage.textContent = 'Could not send message right now. Please try emailing mail@vanvaar.com directly.';
+        formMessage.className = 'text-sm text-pink-400 mt-2';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+        formMessage.classList.remove('hidden');
 
-      setTimeout(() => {
-        formMessage.classList.add('hidden');
-      }, 5000);
+        setTimeout(() => {
+          formMessage.classList.add('hidden');
+        }, 6000);
+      }
     });
   }
 });
