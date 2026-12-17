@@ -1,33 +1,9 @@
-// Global Menu & Modal Helpers (Instant response on click/tap)
-function openVanvaarMenu() {
-  const mobileMenu = document.getElementById('mobileMenu');
-  const menuBtn = document.getElementById('menuBtn');
-  if (!mobileMenu) return;
-  mobileMenu.setAttribute('data-open', 'true');
-  mobileMenu.setAttribute('aria-hidden', 'false');
-  if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
-  document.body.style.overflow = 'hidden';
-}
-
 function closeVanvaarMenu() {
-  const mobileMenu = document.getElementById('mobileMenu');
-  const menuBtn = document.getElementById('menuBtn');
-  if (!mobileMenu) return;
-  mobileMenu.setAttribute('data-open', 'false');
-  mobileMenu.setAttribute('aria-hidden', 'true');
-  if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-  document.body.style.overflow = '';
-}
-
-function toggleVanvaarMenu() {
-  const mobileMenu = document.getElementById('mobileMenu');
-  if (!mobileMenu) return;
-  const isOpen = mobileMenu.getAttribute('data-open') === 'true';
-  if (isOpen) {
-    closeVanvaarMenu();
-  } else {
-    openVanvaarMenu();
+  const toggle = document.getElementById('navToggle');
+  if (toggle) {
+    toggle.checked = false;
   }
+  document.body.style.overflow = '';
 }
 
 function openVanvaarModal(modalId) {
@@ -41,13 +17,20 @@ function closeVanvaarModal(modalId) {
   const modal = document.getElementById(modalId);
   if (!modal) return;
   modal.classList.add('hidden');
-  const mobileMenu = document.getElementById('mobileMenu');
-  if (!mobileMenu || mobileMenu.getAttribute('data-open') !== 'true') {
+  const toggle = document.getElementById('navToggle');
+  if (!toggle || !toggle.checked) {
     document.body.style.overflow = '';
   }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const navToggle = document.getElementById('navToggle');
+  if (navToggle) {
+    navToggle.addEventListener('change', () => {
+      document.body.style.overflow = navToggle.checked ? 'hidden' : '';
+    });
+  }
+
   // Low-data / Save-Data respect for Hero Video
   const heroVideo = document.getElementById('heroVideo');
   const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -115,10 +98,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
       if (window.scrollY > 40) {
         navbar.classList.add('bg-black/95');
-        navbar.classList.remove('bg-black/75');
+        navbar.classList.remove('bg-black/80');
       } else {
         navbar.classList.remove('bg-black/95');
-        navbar.classList.add('bg-black/75');
+        navbar.classList.add('bg-black/80');
       }
     }, { passive: true });
   }
@@ -169,4 +152,3 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
-      
