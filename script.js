@@ -9,6 +9,7 @@ function closeVanvaarMenu() {
 function openVanvaarModal(modalId) {
   const modal = document.getElementById(modalId);
   if (!modal) return;
+  modal.style.display = 'flex';
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 }
@@ -16,6 +17,7 @@ function openVanvaarModal(modalId) {
 function closeVanvaarModal(modalId) {
   const modal = document.getElementById(modalId);
   if (!modal) return;
+  modal.style.display = 'none';
   modal.classList.add('hidden');
   const toggle = document.getElementById('navToggle');
   if (!toggle || !toggle.checked) {
@@ -67,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') {
       closeVanvaarMenu();
       document.querySelectorAll('.modal-overlay').forEach(modal => {
-        if (!modal.classList.contains('hidden')) {
+        if (modal.style.display !== 'none') {
           closeVanvaarModal(modal.id);
         }
       });
@@ -152,3 +154,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+  
