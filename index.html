@@ -27,8 +27,11 @@
 </head>
 <body class="min-h-screen bg-[#0a0a0a] text-[#f0f0f0]">
 
+  <!-- Pure CSS + JS Fail-Safe Mobile Menu Checkbox -->
+  <input type="checkbox" id="navToggle" class="nav-toggle-input" aria-hidden="true">
+
   <!-- Navigation -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-black/75 border-b border-white/10 transition-colors duration-200">
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-black/80 border-b border-white/10 transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
       <a href="#" class="font-display text-2xl tracking-wider text-white">Vanvaar</a>
 
@@ -41,21 +44,21 @@
 
       <a href="#contact" class="btn btn-accent hidden md:inline-flex">Get Updates</a>
 
-      <button type="button" onclick="toggleVanvaarMenu()" class="md:hidden btn-outline w-11 h-11 rounded-full flex items-center justify-center cursor-pointer" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <label for="navToggle" class="md:hidden btn-outline w-11 h-11 rounded-full flex items-center justify-center cursor-pointer select-none" aria-label="Toggle menu">
         <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
-      </button>
+      </label>
     </div>
   </nav>
 
   <!-- Mobile Menu Drawer -->
-  <div id="mobileMenu" data-open="false" class="mobile-drawer md:hidden" aria-hidden="true">
-    <button type="button" onclick="closeVanvaarMenu()" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer border-0" id="closeMenuBtn" aria-label="Close menu">
+  <div id="mobileMenu" class="mobile-drawer md:hidden">
+    <label for="navToggle" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer select-none" aria-label="Close menu">
       <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
       </svg>
-    </button>
+    </label>
 
     <button type="button" onclick="closeVanvaarMenu(); openVanvaarModal('aboutModal');" class="mobile-link text-3xl font-display text-white hover:text-accent bg-transparent border-0 cursor-pointer">About Vanvaar</button>
     <a href="#contact" onclick="closeVanvaarMenu()" class="mobile-link text-3xl font-display text-white hover:text-accent">Contact</a>
@@ -65,12 +68,10 @@
 
   <!-- Hero Section with Background Video -->
   <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-    <!-- Background Video (Apni compressed video file yahan laga sakte hain, jaise ./hero-video.mp4) -->
     <video id="heroVideo" autoplay loop muted playsinline preload="metadata" poster="./7731.jpg" class="hero-video-bg">
       <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
     </video>
 
-    <!-- Dark Overlay so text & buttons remain crystal clear -->
     <div class="hero-video-overlay"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto text-center px-6 w-full">
@@ -89,7 +90,6 @@
           <a href="#films" class="text-white/60 hover:text-accent mr-8 text-lg font-medium">#NewVoices</a>
           <a href="#news" class="text-white/60 hover:text-accent mr-8 text-lg font-medium">#FilmFestival</a>
           <a href="#about" class="text-white/60 hover:text-accent mr-8 text-lg font-medium">#Vanvaar</a>
-          <!-- Duplicate for seamless loop -->
           <a href="#films" class="text-white/60 hover:text-accent mr-8 text-lg font-medium">#VanvaarStories</a>
           <a href="#films" class="text-white/60 hover:text-accent mr-8 text-lg font-medium">#IndependentCinema</a>
           <a href="#films" class="text-white/60 hover:text-accent mr-8 text-lg font-medium">#NewVoices</a>
@@ -285,4 +285,5 @@
             <a href="https://facebook.com/vanvaarofficial" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-accent transition-colors" aria-label="Facebook">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
             </a>
-            <a href="https://youtube.com/@vanvaar" target="_blank" rel="noopener noreferrer" clas
+            <a href="https://youtube.com/@vanvaar" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-accent transition-colors" aria-label="YouTube">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-
