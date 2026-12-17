@@ -61,11 +61,11 @@ body {
     radial-gradient(ellipse at 70% 80%, rgba(6, 182, 212, 0.14) 0%, transparent 55%);
 }
 
-/* Mobile Drawer Menu (Controlled directly via CSS :checked) */
+/* Mobile Drawer Menu */
 .mobile-drawer {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 90;
   width: 100%;
   height: 100dvh;
   background: rgba(10, 10, 10, 0.98);
@@ -78,6 +78,42 @@ body {
 
 #navToggle:checked ~ .mobile-drawer {
   display: flex;
+}
+
+/* All 5 Social Icons Row */
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+}
+
+.social-icon-link:hover {
+  color: var(--accent);
+  background: rgba(232, 67, 147, 0.12);
+  border-color: rgba(232, 67, 147, 0.35);
+}
+
+.social-icon-link svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  display: block;
+  flex-shrink: 0;
 }
 
 /* Infinite Scrolling Marquee */
@@ -198,20 +234,16 @@ body {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 200;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.84);
-}
-
-.modal-overlay.hidden {
-  display: none;
+  background: rgba(0, 0, 0, 0.86);
 }
 
 .modal-content {
   background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.75);
 }
