@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vanvaar</title>
+  <title>Vanvaar - Independent Movie Brand</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -30,10 +30,10 @@
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
       <a href="#" class="font-display text-2xl tracking-wider text-white">Vanvaar</a>
       <div class="hidden md:flex items-center gap-8">
-        <a href="#about" class="nav-link text-sm text-white/70 hover:text-white">About</a>
-        <a href="#films" class="nav-link text-sm text-white/70 hover:text-white">Films</a>
-        <a href="#news" class="nav-link text-sm text-white/70 hover:text-white">News</a>
+        <button type="button" data-open-modal="aboutModal" class="nav-link text-sm text-white/70 hover:text-white bg-transparent border-0 cursor-pointer">About Vanvaar</button>
         <a href="#contact" class="nav-link text-sm text-white/70 hover:text-white">Contact</a>
+        <a href="https://youtube.com/@vanvaar" target="_blank" rel="noopener noreferrer" class="nav-link text-sm text-white/70 hover:text-white">Channel</a>
+        <button type="button" data-open-modal="copyrightModal" class="nav-link text-sm text-white/70 hover:text-white bg-transparent border-0 cursor-pointer">Copyright</button>
       </div>
       <a href="#contact" class="btn btn-accent hidden md:inline-flex">Get Updates</a>
       <button class="md:hidden btn-outline w-10 h-10 rounded-full flex items-center justify-center" id="menuBtn" aria-label="Open menu" aria-expanded="false">
@@ -50,10 +50,10 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
         </svg>
       </button>
-      <a href="#about" class="mobile-link text-3xl font-display text-white hover:text-accent">About</a>
-      <a href="#films" class="mobile-link text-3xl font-display text-white hover:text-accent">Films</a>
-      <a href="#news" class="mobile-link text-3xl font-display text-white hover:text-accent">News</a>
+      <button type="button" data-open-modal="aboutModal" class="mobile-link text-3xl font-display text-white hover:text-accent bg-transparent border-0 cursor-pointer">About Vanvaar</button>
       <a href="#contact" class="mobile-link text-3xl font-display text-white hover:text-accent">Contact</a>
+      <a href="https://youtube.com/@vanvaar" target="_blank" rel="noopener noreferrer" class="mobile-link text-3xl font-display text-white hover:text-accent">Channel</a>
+      <button type="button" data-open-modal="copyrightModal" class="mobile-link text-3xl font-display text-white hover:text-accent bg-transparent border-0 cursor-pointer">Copyright</button>
     </div>
   </nav>
 
@@ -119,9 +119,7 @@
         <div class="relative">
           <div class="glass rounded-2xl p-6 sm:p-8 relative">
             <div class="aspect-video rounded-xl overflow-hidden bg-gray-800">
-              <video autoplay loop muted playsinline class="w-full h-full object-cover">
-                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
-              </video>
+              <img src="7731.jpg" alt="Independent Storytelling - Vanvaar" class="w-full h-full object-cover">
             </div>
             <div class="absolute -bottom-5 -left-5 rounded-full bg-white/10 p-4 backdrop-blur-md border border-white/10">
               <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -143,7 +141,7 @@
         <!-- Film card 1 -->
         <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
           <div class="relative h-64 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1502284388694-5b71b706d035?w=800&h=450&fit=crop" alt="The Last Canvas" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <img src="7732.jpg" alt="The Last Canvas" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">The Last Canvas</h3>
@@ -154,7 +152,7 @@
         <!-- Film card 2 -->
         <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
           <div class="relative h-64 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1497682266921-93e5cf18e171?w=800&h=450&fit=crop" alt="Echoes of Silence" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <img src="7734.jpg" alt="Echoes of Silence" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">Echoes of Silence</h3>
@@ -165,7 +163,7 @@
         <!-- Film card 3 -->
         <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
           <div class="relative h-64 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1489599849927-2dcd4e4e95e3?w=800&h=450&fit=crop" alt="Midnight Junction" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <img src="7735.jpg" alt="Midnight Junction" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">Midnight Junction</h3>
@@ -176,7 +174,7 @@
         <!-- Film card 4 -->
         <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
           <div class="relative h-64 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6bafbc?w=800&h=450&fit=crop" alt="Garden of Stars" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <img src="7736.jpg" alt="Garden of Stars" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">Garden of Stars</h3>
@@ -187,7 +185,7 @@
         <!-- Film card 5 -->
         <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
           <div class="relative h-64 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1446776811953-b5ed1f7d1f5e?w=800&h=450&fit=crop" alt="Neon Streets" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <img src="7737.jpg" alt="Neon Streets" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">Neon Streets</h3>
@@ -198,7 +196,7 @@
         <!-- Film card 6 -->
         <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
           <div class="relative h-64 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1599665509613-4370c884ccf3?w=800&h=450&fit=crop" alt="City of Shadows" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <img src="7738.jpg" alt="City of Shadows" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">City of Shadows</h3>
@@ -218,7 +216,7 @@
       <div class="grid md:grid-cols-2 gap-8">
         <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 hover:border-white/15 transition-colors duration-300">
           <div class="relative h-56 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1525503453587-d6e4d8c9d5e7?w=800&h=400&fit=crop" alt="Sundance Announcement" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <img src="7739.jpg" alt="Sundance Announcement" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
           </div>
           <div class="p-6">
             <div class="flex items-center justify-between mb-3">
@@ -231,7 +229,7 @@
         </article>
         <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 hover:border-white/15 transition-colors duration-300">
           <div class="relative h-56 overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1511512578047-d1877b4e5f3e?w=800&h=400&fit=crop" alt="Director Interview" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <img src="7740.jpg" alt="Director Interview" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
           </div>
           <div class="p-6">
             <div class="flex items-center justify-between mb-3">
@@ -254,18 +252,23 @@
           <p class="inline-block rounded-full bg-accent/20 px-4 py-2 text-sm font-medium text-accent mb-6">Get in Touch</p>
           <h2 class="font-display text-4xl sm:text-5xl font-bold mb-6">Let's Create Together</h2>
           <p class="text-white/60 leading-relaxed mb-8">Have a project in mind? Want to collaborate? Get in touch with us and let's start a conversation about cinema.</p>
-          <form id="contactForm" class="space-y-4 mb-8">
+
+          <!-- Direct Email Delivery via FormSubmit to mail@vanvaar.com -->
+          <form id="contactForm" action="https://formsubmit.co/mail@vanvaar.com" method="POST" class="space-y-4 mb-8">
+            <input type="hidden" name="_subject" value="New Message from Vanvaar Website!">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
             <div>
-              <input type="text" required placeholder="Your Name" class="w-full rounded-xl py-3 px-4 bg-[#1a1a1a] border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition-colors">
+              <input type="text" name="name" required placeholder="Your Name" class="w-full rounded-xl py-3 px-4 bg-[#1a1a1a] border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition-colors">
             </div>
             <div>
-              <input type="email" required placeholder="Your Email" class="w-full rounded-xl py-3 px-4 bg-[#1a1a1a] border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition-colors">
+              <input type="email" name="email" required placeholder="Your Email" class="w-full rounded-xl py-3 px-4 bg-[#1a1a1a] border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition-colors">
             </div>
             <div>
-              <textarea rows="3" required placeholder="Your Message" class="w-full rounded-xl py-3 px-4 bg-[#1a1a1a] border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition-colors resize-none"></textarea>
+              <textarea name="message" rows="3" required placeholder="Your Message" class="w-full rounded-xl py-3 px-4 bg-[#1a1a1a] border border-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent transition-colors resize-none"></textarea>
             </div>
-            <button type="submit" class="btn btn-accent w-full justify-center">Send Message</button>
-            <p id="formMessage" class="text-sm text-accent2 hidden mt-2">Thank you! Your message has been sent.</p>
+            <button type="submit" id="submitBtn" class="btn btn-accent w-full justify-center">Send Message</button>
+            <p id="formMessage" class="text-sm text-accent2 hidden mt-2"></p>
           </form>
 
           <!-- Social Media Icons (Contact Section) -->
@@ -280,4 +283,4 @@
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             </a>
             <a href="https://t.me/vanvaar" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-accent transition-colors" aria-label="Telegram">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.6
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0
