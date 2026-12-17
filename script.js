@@ -1,56 +1,62 @@
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile Menu Toggle (Click + Touch safe)
-  const menuBtn = document.getElementById('menuBtn');
-  const closeMenuBtn = document.getElementById('closeMenuBtn');
+// Global Menu & Modal Helpers (Instant response on click/tap)
+function openVanvaarMenu() {
   const mobileMenu = document.getElementById('mobileMenu');
-  const mobileLinks = document.querySelectorAll('.mobile-link');
+  const menuBtn = document.getElementById('menuBtn');
+  if (!mobileMenu) return;
+  mobileMenu.setAttribute('data-open', 'true');
+  mobileMenu.setAttribute('aria-hidden', 'false');
+  if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
 
-  const openMenu = () => {
-    if (!mobileMenu || !menuBtn) return;
-    mobileMenu.classList.remove('closed');
-    mobileMenu.classList.add('open');
-    mobileMenu.setAttribute('aria-hidden', 'false');
-    menuBtn.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-  };
+function closeVanvaarMenu() {
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuBtn = document.getElementById('menuBtn');
+  if (!mobileMenu) return;
+  mobileMenu.setAttribute('data-open', 'false');
+  mobileMenu.setAttribute('aria-hidden', 'true');
+  if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
 
-  const closeMenu = () => {
-    if (!mobileMenu || !menuBtn) return;
-    mobileMenu.classList.remove('open');
-    mobileMenu.classList.add('closed');
-    mobileMenu.setAttribute('aria-hidden', 'true');
-    menuBtn.setAttribute('aria-expanded', 'false');
+function toggleVanvaarMenu() {
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (!mobileMenu) return;
+  const isOpen = mobileMenu.getAttribute('data-open') === 'true';
+  if (isOpen) {
+    closeVanvaarMenu();
+  } else {
+    openVanvaarMenu();
+  }
+}
+
+function openVanvaarModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVanvaarModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.classList.add('hidden');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (!mobileMenu || mobileMenu.getAttribute('data-open') !== 'true') {
     document.body.style.overflow = '';
-  };
+  }
+}
 
-  if (menuBtn) {
-    menuBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const isOpen = mobileMenu && mobileMenu.classList.contains('open');
-      if (isOpen) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
+document.addEventListener('DOMContentLoaded', () => {
+  // Low-data / Save-Data respect for Hero Video
+  const heroVideo = document.getElementById('heroVideo');
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (heroVideo && connection && connection.saveData) {
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.pause();
   }
 
-  if (closeMenuBtn) {
-    closeMenuBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      closeMenu();
-    });
-  }
-
-  mobileLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      closeMenu();
-    });
-  });
-
-  // 2. Smart Image Fallback (Agar image file repo mein na mile ya network slow ho to clean placeholder dikhe)
+  // Image fallback if any photo fails to load
   const makeFallbackDataUri = (label) => {
     const safeLabel = encodeURIComponent(label || 'Vanvaar');
     return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%25" stop-color="%23181818"/><stop offset="100%25" stop-color="%23261220"/></linearGradient></defs><rect width="800" height="450" fill="url(%23g)"/><text x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%23a3a3a3" font-family="sans-serif" font-size="22">${safeLabel}</text></svg>`;
@@ -64,61 +70,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Modal Windows (About Vanvaar & Copyright)
-  const openModalButtons = document.querySelectorAll('[data-open-modal]');
-  const closeModalButtons = document.querySelectorAll('[data-close-modal]');
-  const modals = document.querySelectorAll('.modal-overlay');
-
-  const openModal = (modalId) => {
-    const modal = document.getElementById(modalId);
-    if (!modal) return;
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-  };
-
-  const closeModal = (modalId) => {
-    const modal = document.getElementById(modalId);
-    if (!modal) return;
-    modal.classList.add('hidden');
-    document.body.style.overflow = '';
-  };
-
-  openModalButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetId = btn.getAttribute('data-open-modal');
-      closeMenu();
-      openModal(targetId);
-    });
-  });
-
-  closeModalButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-close-modal');
-      closeModal(targetId);
-    });
-  });
-
-  modals.forEach(modal => {
+  // Close modal on backdrop click
+  document.querySelectorAll('.modal-overlay').forEach(modal => {
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
-        closeModal(modal.id);
+        closeVanvaarModal(modal.id);
       }
     });
   });
 
+  // Escape key closes menu & modals
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeMenu();
-      modals.forEach(modal => {
+      closeVanvaarMenu();
+      document.querySelectorAll('.modal-overlay').forEach(modal => {
         if (!modal.classList.contains('hidden')) {
-          closeModal(modal.id);
+          closeVanvaarModal(modal.id);
         }
       });
     }
   });
 
-  // 4. Smooth Scroll for Anchor Links
+  // Smooth scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
@@ -127,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         e.preventDefault();
-        closeMenu();
+        closeVanvaarMenu();
         targetElement.scrollIntoView({
           behavior: 'smooth',
           block: 'start'
@@ -136,21 +109,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Navbar Scroll Background Effect
+  // Navbar scroll effect
   const navbar = document.getElementById('navbar');
   if (navbar) {
     window.addEventListener('scroll', () => {
       if (window.scrollY > 40) {
-        navbar.classList.add('bg-black/90');
-        navbar.classList.remove('bg-black/70');
+        navbar.classList.add('bg-black/95');
+        navbar.classList.remove('bg-black/75');
       } else {
-        navbar.classList.remove('bg-black/90');
-        navbar.classList.add('bg-black/70');
+        navbar.classList.remove('bg-black/95');
+        navbar.classList.add('bg-black/75');
       }
     }, { passive: true });
   }
 
-  // 6. Contact Form AJAX Submission directly to mail@vanvaar.com via FormSubmit
+  // Contact form AJAX submission to mail@vanvaar.com via FormSubmit
   const contactForm = document.getElementById('contactForm');
   const formMessage = document.getElementById('formMessage');
   const submitBtn = document.getElementById('submitBtn');
@@ -196,3 +169,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+      
