@@ -26,41 +26,40 @@
 <body class="min-h-screen bg-[#0a0a0a] text-[#f0f0f0]">
 
   <!-- Navigation -->
-  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/[0.02] border-b border-white/5 transition-colors duration-300">
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-black/70 border-b border-white/10 transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
       <a href="#" class="font-display text-2xl tracking-wider text-white">Vanvaar</a>
       <div class="hidden md:flex items-center gap-8">
-        <button type="button" data-open-modal="aboutModal" class="nav-link text-sm text-white/70 hover:text-white bg-transparent border-0 cursor-pointer">About Vanvaar</button>
-        <a href="#contact" class="nav-link text-sm text-white/70 hover:text-white">Contact</a>
-        <a href="https://youtube.com/@vanvaar" target="_blank" rel="noopener noreferrer" class="nav-link text-sm text-white/70 hover:text-white">Channel</a>
-        <button type="button" data-open-modal="copyrightModal" class="nav-link text-sm text-white/70 hover:text-white bg-transparent border-0 cursor-pointer">Copyright</button>
+        <button type="button" data-open-modal="aboutModal" class="nav-link text-sm text-white/75 hover:text-white bg-transparent border-0 cursor-pointer">About Vanvaar</button>
+        <a href="#contact" class="nav-link text-sm text-white/75 hover:text-white">Contact</a>
+        <a href="https://youtube.com/@vanvaar" target="_blank" rel="noopener noreferrer" class="nav-link text-sm text-white/75 hover:text-white">Channel</a>
+        <button type="button" data-open-modal="copyrightModal" class="nav-link text-sm text-white/75 hover:text-white bg-transparent border-0 cursor-pointer">Copyright</button>
       </div>
       <a href="#contact" class="btn btn-accent hidden md:inline-flex">Get Updates</a>
-      <button class="md:hidden btn-outline w-10 h-10 rounded-full flex items-center justify-center" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <button type="button" class="md:hidden btn-outline w-11 h-11 rounded-full flex items-center justify-center relative z-[70]" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
       </button>
     </div>
-
-    <!-- Mobile Menu -->
-    <div class="fixed inset-0 h-screen w-full bg-black/95 backdrop-blur-lg z-40 flex flex-col justify-center items-center gap-8 transform -translate-y-full transition-transform duration-300 ease-out md:hidden" id="mobileMenu" aria-hidden="true">
-      <button class="absolute top-6 right-6 text-white/70 hover:text-white" id="closeMenuBtn" aria-label="Close menu">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
-      <button type="button" data-open-modal="aboutModal" class="mobile-link text-3xl font-display text-white hover:text-accent bg-transparent border-0 cursor-pointer">About Vanvaar</button>
-      <a href="#contact" class="mobile-link text-3xl font-display text-white hover:text-accent">Contact</a>
-      <a href="https://youtube.com/@vanvaar" target="_blank" rel="noopener noreferrer" class="mobile-link text-3xl font-display text-white hover:text-accent">Channel</a>
-      <button type="button" data-open-modal="copyrightModal" class="mobile-link text-3xl font-display text-white hover:text-accent bg-transparent border-0 cursor-pointer">Copyright</button>
-    </div>
   </nav>
+
+  <!-- Mobile Menu Overlay (Outside nav for clean z-index stacking) -->
+  <div id="mobileMenu" class="mobile-drawer closed md:hidden" aria-hidden="true">
+    <button type="button" class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer border-0" id="closeMenuBtn" aria-label="Close menu">
+      <svg class="w-6 h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <button type="button" data-open-modal="aboutModal" class="mobile-link text-3xl font-display text-white hover:text-accent bg-transparent border-0 cursor-pointer">About Vanvaar</button>
+    <a href="#contact" class="mobile-link text-3xl font-display text-white hover:text-accent">Contact</a>
+    <a href="https://youtube.com/@vanvaar" target="_blank" rel="noopener noreferrer" class="mobile-link text-3xl font-display text-white hover:text-accent">Channel</a>
+    <button type="button" data-open-modal="copyrightModal" class="mobile-link text-3xl font-display text-white hover:text-accent bg-transparent border-0 cursor-pointer">Copyright</button>
+  </div>
 
   <!-- Hero Section -->
   <section class="relative min-h-screen bg-pattern flex items-center justify-center pt-20">
     <div class="relative max-w-7xl mx-auto text-center px-6 w-full">
-      <p class="mt-8 inline-block rounded-full bg-accent/20 px-4 py-2 text-sm font-medium text-accent mb-6">New Independent Cinema</p>
       <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6">Vanvaar</h1>
       <p class="text-lg sm:text-xl text-white/60 max-w-2xl mx-auto mb-10">Curating bold stories from emerging voices around the world. We champion independent filmmaking and authentic storytelling.</p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -117,9 +116,9 @@
           </ul>
         </div>
         <div class="relative">
-          <div class="glass rounded-2xl p-6 sm:p-8 relative">
-            <div class="aspect-video rounded-xl overflow-hidden bg-gray-800">
-              <img src="7731.jpg" alt="Independent Storytelling - Vanvaar" class="w-full h-full object-cover">
+          <div class="glass rounded-2xl p-5 sm:p-8 relative">
+            <div class="aspect-video rounded-xl overflow-hidden bg-[#181818]">
+              <img src="./7731.jpg" alt="Independent Storytelling - Vanvaar" loading="eager" decoding="async" class="site-photo w-full h-full object-cover">
             </div>
             <div class="absolute -bottom-5 -left-5 rounded-full bg-white/10 p-4 backdrop-blur-md border border-white/10">
               <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -139,9 +138,9 @@
       <h2 class="font-display text-4xl sm:text-5xl font-bold mb-12">Our Portfolio</h2>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Film card 1 -->
-        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
-          <div class="relative h-64 overflow-hidden">
-            <img src="7732.jpg" alt="The Last Canvas" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-200">
+          <div class="relative h-64 overflow-hidden bg-[#181818]">
+            <img src="./7732.jpg" alt="The Last Canvas" loading="lazy" decoding="async" class="site-photo w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">The Last Canvas</h3>
@@ -150,9 +149,9 @@
           </div>
         </article>
         <!-- Film card 2 -->
-        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
-          <div class="relative h-64 overflow-hidden">
-            <img src="7734.jpg" alt="Echoes of Silence" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-200">
+          <div class="relative h-64 overflow-hidden bg-[#181818]">
+            <img src="./7734.jpg" alt="Echoes of Silence" loading="lazy" decoding="async" class="site-photo w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">Echoes of Silence</h3>
@@ -161,9 +160,9 @@
           </div>
         </article>
         <!-- Film card 3 -->
-        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
-          <div class="relative h-64 overflow-hidden">
-            <img src="7735.jpg" alt="Midnight Junction" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-200">
+          <div class="relative h-64 overflow-hidden bg-[#181818]">
+            <img src="./7735.jpg" alt="Midnight Junction" loading="lazy" decoding="async" class="site-photo w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">Midnight Junction</h3>
@@ -172,9 +171,9 @@
           </div>
         </article>
         <!-- Film card 4 -->
-        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
-          <div class="relative h-64 overflow-hidden">
-            <img src="7736.jpg" alt="Garden of Stars" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-200">
+          <div class="relative h-64 overflow-hidden bg-[#181818]">
+            <img src="./7736.jpg" alt="Garden of Stars" loading="lazy" decoding="async" class="site-photo w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">Garden of Stars</h3>
@@ -183,9 +182,9 @@
           </div>
         </article>
         <!-- Film card 5 -->
-        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
-          <div class="relative h-64 overflow-hidden">
-            <img src="7737.jpg" alt="Neon Streets" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-200">
+          <div class="relative h-64 overflow-hidden bg-[#181818]">
+            <img src="./7737.jpg" alt="Neon Streets" loading="lazy" decoding="async" class="site-photo w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">Neon Streets</h3>
@@ -194,9 +193,9 @@
           </div>
         </article>
         <!-- Film card 6 -->
-        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-300 cursor-pointer">
-          <div class="relative h-64 overflow-hidden">
-            <img src="7738.jpg" alt="City of Shadows" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 transition-colors duration-200">
+          <div class="relative h-64 overflow-hidden bg-[#181818]">
+            <img src="./7738.jpg" alt="City of Shadows" loading="lazy" decoding="async" class="site-photo w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6">
               <h3 class="font-display text-xl font-bold">City of Shadows</h3>
@@ -214,9 +213,9 @@
       <p class="inline-block rounded-full bg-accent/20 px-4 py-2 text-sm font-medium text-accent mb-6">Latest News</p>
       <h2 class="font-display text-4xl sm:text-5xl font-bold mb-12">Cinema Updates</h2>
       <div class="grid md:grid-cols-2 gap-8">
-        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 hover:border-white/15 transition-colors duration-300">
-          <div class="relative h-56 overflow-hidden">
-            <img src="7739.jpg" alt="Sundance Announcement" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 hover:border-white/15 transition-colors duration-200">
+          <div class="relative h-56 overflow-hidden bg-[#181818]">
+            <img src="./7739.jpg" alt="Sundance Announcement" loading="lazy" decoding="async" class="site-photo w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
           </div>
           <div class="p-6">
             <div class="flex items-center justify-between mb-3">
@@ -227,9 +226,9 @@
             <p class="text-white/60 text-sm mt-2">We're thrilled to announce three selections at the Sundance Film Festival this year. Stay tuned for screenings and Q&A sessions.</p>
           </div>
         </article>
-        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 hover:border-white/15 transition-colors duration-300">
-          <div class="relative h-56 overflow-hidden">
-            <img src="7740.jpg" alt="Director Interview" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        <article class="group rounded-2xl overflow-hidden bg-[#1a1a1a] border border-white/5 hover:border-white/15 transition-colors duration-200">
+          <div class="relative h-56 overflow-hidden bg-[#181818]">
+            <img src="./7740.jpg" alt="Director Interview" loading="lazy" decoding="async" class="site-photo w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
           </div>
           <div class="p-6">
             <div class="flex items-center justify-between mb-3">
@@ -282,5 +281,4 @@
             <a href="https://youtube.com/@vanvaar" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-accent transition-colors" aria-label="YouTube">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             </a>
-            <a href="https://t.me/vanvaar" target="_blank" rel="noopener noreferrer" class="text-white/50 hover:text-accent transition-colors" aria-label="Telegram">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0
+            <a href="
